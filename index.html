@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Life Stylish - Seu Guarda-Roupa Virtual</title>
+
+<style>
+.page { display: none; }
+.page.active { display: block; }
+
+#landing.page.active { display: block; }
+</style>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+<link rel="shortcut icon" href="./favicon/1.png" type="image/x-icon">
+</head>
+<body>
+
+<section id="landing" class="page active">
+<header class="landing-header">
+  <div class="topbar">
+    <h1 style="font-family: 'Great Vibes', cursive; font-size: 85px;">Life Stylish</h1>
+
+    <div class="controls">
+      <button id="themeToggle" class="btn small">🌙</button>
+    </div>
+  </div>
+
+  <p>Organize suas roupas, crie looks e tenha estilo em qualquer estação.</p>
+
+  <nav>
+    <a href="#" onclick="showPage('wardrobe')" class="btn">Meu Guarda-Roupa</a>
+    <a href="#" onclick="showPage('look-builder')" class="btn btn-alt">Montar Look</a>
+  </nav>
+</header>
+
+<section class="landing-section">
+  <div class="features">
+    <div class="feature">
+      <h3>Adicionar</h3><p>Adicione suas peças com fotos e detalhes.</p>
+      <a href="#" onclick="showPage('wardrobe')" class="btn">Clique para adicionar!</a>
+    </div>
+    <div class="feature">
+      <h3>Montar</h3><p>Monte looks combinando o que você já tem.</p>
+      <a href="#" onclick="showPage('look-builder')" class="btn">Clique para montar!</a>
+    </div>
+    <div class="feature"><h3>Salvar</h3><p>Salve e recupere seus looks favoritos.</p></div>
+    <div class="feature"><h3>Sustentável</h3><p>Reaproveite sua roupa e reduza consumo.</p></div>
+  </div>
+</section>
+
+<section id="links" class="linktree-section">
+  <div class="linktree-container">
+    <p>Me encontre também em:</p>
+    <a href="https://github.com/nathalybraaz/TCC.ETEC" target="_blank" class="lt-btn">GitHub</a>
+  </div>
+</section>
+
+<footer class="landing-footer">
+  <h2>Ana Ricci | Maria Toffolli | Nathaly Braz</h2>
+  <p>© 2025 Life Stylish - Seu Guarda-Roupa Virtual</p>
+</footer>
+</section>
+
+<section id="wardrobe" class="wardrobe-section page">
+
+  <h2>Meu Guarda-Roupa</h2>
+
+  <div class="controls">
+      <button id="themeToggle" class="btn small">🌙</button>
+    </div>
+
+  <form id="addForm" enctype="multipart/form-data" class="add-form">
+    <input type="text" name="name" placeholder="Nome da peça" required>
+
+    <select name="category" required>
+      <option value="">Categoria...</option>
+      <option value="top">Top / Camisa</option>
+      <option value="bottom">Calça / Saia</option>
+      <option value="outer">Casaco / Jaqueta</option>
+      <option value="shoes">Calçados</option>
+    </select>
+
+    <input type="text" name="color" placeholder="Cor">
+
+    <select name="season">
+      <option value="todas">Todas as estações</option>
+      <option value="verao">Verão</option>
+      <option value="inverno">Inverno</option>
+      <option value="primavera">Primavera</option>
+      <option value="outono">Outono</option>
+    </select>
+
+    <input type="text" name="tags" placeholder="tags separadas por vírgula">
+
+    <label for="image_upload" class="file-label">Upload da Imagem (max 3MB):</label>
+    <input type="file" name="image" id="image_upload" accept="image/*">
+
+    <input type="url" name="image_link" placeholder="Link da imagem (URL)">
+    <button type="submit" class="btn">Adicionar peça</button>
+  </form>
+
+  <div id="addMsg" class="msg"></div>
+
+  <h3>Todas as minhas peças:</h3>
+  <div id="itemsGrid" class="grid"></div>
+
+  <div style="text-align:center; margin-top:20px;">
+    <button onclick="showPage('landing')" class="btn btn-alt">Voltar</button>
+    <button onclick="showPage('look-builder')" class="btn btn-alt">Ir para Montar Look</button>
+  </div>
+
+</section>
+
+<section id="look-builder" class="look-builder-section page">
+
+  <h2 style="text-align: center;">Montar Meu Look</h2>
+
+  <div class="controls">
+      <button id="themeToggle" class="btn small">🌙</button>
+    </div>
+
+  <p style="text-align: center;">
+    Clique nas peças para ver a combinação na tela.
+  </p>
+
+  <div class="look-container">
+    
+    <div id="lookDisplay" class="look-display">
+      <p>Selecione uma peça por categoria.</p>
+    </div>
+
+    <div class="look-selector">
+
+      <div class="selector-controls">
+        <input id="searchInput" type="search" placeholder="Buscar por nome, tag ou cor">
+
+        <select id="seasonFilter">
+          <option value="all">Todas as estações</option>
+          <option value="verao">Verão</option>
+          <option value="inverno">Inverno</option>
+          <option value="primavera">Primavera</option>
+          <option value="outono">Outono</option>
+        </select>
+
+        <label><input id="onlyFavorites" type="checkbox"> Favoritos</label>
+      </div>
+
+      <div class="occasion-controls">
+        <select id="occasion-selector">
+          <option value="">Escolha a ocasião</option>
+          <option value="casual">Casual</option>
+          <option value="trabalho">Trabalho</option>
+          <option value="festa">Festa</option>
+          <option value="academia">Academia</option>
+        </select>
+
+        <button id="btnGenerateLookAI" class="btn">
+          Gerar Look Inteligente
+        </button>
+      </div>
+
+      <h3>Tops</h3>
+      <div id="tops-selector" class="selector-grid" data-category="top"></div>
+
+      <h3>Partes de Baixo</h3>
+      <div id="bottoms-selector" class="selector-grid" data-category="bottom"></div>
+
+      <h3>Calçados</h3>
+      <div id="shoes-selector" class="selector-grid" data-category="shoes"></div>
+
+      <h3>Casacos/Terceira Peça</h3>
+      <div id="outer-selector" class="selector-grid" data-category="outer"></div>
+
+      <div class="save-look-area">
+        <input id="saveLookName" placeholder="Nome do look (opcional)">
+        <button id="saveLookBtn" class="btn" style="display:none;">Salvar Este Look</button>
+      </div>
+
+    </div>
+  </div>
+
+  <h3 style="margin-left: 180px;">Looks Salvos</h3>
+  <div id="savedLooks" class="grid saved-looks-grid"></div>
+
+  <div style="text-align:center; margin-top:20px;">
+    <button onclick="showPage('wardrobe')" class="btn btn-alt">Ver Guarda-Roupa</button>
+    <button onclick="showPage('landing')" class="btn btn-alt">Voltar</button>
+  </div>
+
+</section>
+
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  new window.VLibras.Widget('https://vlibras.gov.br/app');
+</script>
+
+<script>
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
